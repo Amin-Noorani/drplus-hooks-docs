@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="مرجع هوک‌های قالب دکتر پلاس، همراه با مسیر فایل، پارامترها و مثال‌های PHP"
+    />
+    <title>DrPlus Hooks Reference</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="assets/icons.js"></script>
+    <script defer data-manual src="assets/prism.js"></script>
+    <script defer src="js/hook-sources.js"></script>
+    <script defer src="js/hooks-data.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <button
+            id="menu"
+            class="mobile"
+            aria-label="فهرست"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            data-icon="menu"
+          ></button>
+          <a href="#home" class="logo"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M12 10 3 20l9 10m16-20 9 10-9 10M24 5l-8 30" /></svg
+            >مستندات هوک‌ها</a
+          >
+          <label class="release"
+            ><select id="release" aria-label="نسخه مستندات" dir="ltr"></select
+            ><i data-icon="chevron-down"></i
+          ></label>
+        </div>
+        <button class="global" aria-label="جستجو در مستندات" aria-keyshortcuts="Control+k Meta+k">
+          <i data-icon="search"></i><span>جستجو در مستندات…</span><kbd dir="ltr">Ctrl K</kbd>
+        </button>
+        <div class="tools">
+          <button id="mode"></button>
+          <a
+            href="js/hook-sources.js"
+            target="_blank"
+            rel="noopener"
+            aria-label="منبع مستندات"
+            title="منبع مستندات"
+            data-icon="file-code"
+          ></a>
+        </div>
+      </div>
+    </header>
+    <div class="layout">
+      <div id="shade" hidden></div>
+      <aside id="sidebar" aria-label="فهرست هوک‌ها">
+        <div class="mobile drawer-title">
+          دسته‌بندی هوک‌ها<button id="close" data-icon="x" aria-label="بستن"></button>
+        </div>
+        <label class="field"
+          ><i data-icon="search"></i
+          ><input id="sideQuery" type="search" placeholder="جستجوی هوک‌ها..." aria-label="جستجوی هوک‌ها"
+        /></label>
+        <nav id="categories"></nav>
+      </aside>
+      <main tabindex="-1">
+        <noscript>برای جستجو در مرجع هوک‌های قالب، جاوااسکریپت را فعال کنید.</noscript>
+      </main>
+      <aside id="outline" aria-label="در این صفحه"></aside>
+    </div>
+    <dialog id="finder" aria-label="جستجو در مستندات">
+      <div class="field">
+        <i data-icon="search"></i
+        ><input
+          type="search"
+          id="term"
+          placeholder="جستجو در مستندات..."
+          aria-label="جستجو در مستندات"
+          role="combobox"
+          aria-controls="matches"
+          aria-expanded="true"
+          autocomplete="off"
+        /><button id="dismiss" aria-label="بستن"><kbd>Esc</kbd></button>
+      </div>
+      <div id="matches" role="listbox"></div>
+      <footer>↑ ↓ حرکت بین نتایج <kbd>Enter</kbd> نمایش مستندات</footer>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <button id="top" hidden data-icon="arrow-up" aria-label="بازگشت به بالا"></button>
+  </body>
+</html>
